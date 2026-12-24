@@ -15,8 +15,7 @@ export const SITE_CONFIG = {
     roleAr: 'مطور برمجيات مستقل',
     roleEn: 'Independent Software Developer',
     brandEn: 'Mohammed Al-Baqer | Software Developer',
-    englishStatement:
-      'Mohammed Al-Baqer is an independent software developer focused on desktop applications, web applications, developer tools, GUI, CLI and UX/UI.',
+    englishStatement: '',
     taglineEn: 'Building software with purpose and precision.',
   },
 
