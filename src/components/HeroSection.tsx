@@ -48,7 +48,7 @@ export default function HeroSection({ onOpenBooking }: HeroSectionProps) {
         <div className="flex flex-col items-start text-right lg:col-span-6 xl:col-span-7">
           {/* Quiet unboxed kicker */}
           <p className="hero-stagger mb-5 flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)] sm:text-sm">
-            <span className="font-en tracking-wide text-[var(--accent-primary)]">Portfolio 2027</span>
+            <span className="font-en tracking-wide text-[var(--accent-primary)]"></span>
           </p>
 
           {/* Main Arabic Heading with Mask Reveal */}
