@@ -76,8 +76,8 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (window.innerWidth < 1024) return;
 
-    const rotateY = ((x / rect.width) - 0.5) * 6;
-    const rotateX = (0.5 - (y / rect.height)) * 6;
+    const rotateY = ((x / rect.width) - 0.5) * 4;
+    const rotateX = (0.5 - (y / rect.height)) * 4;
     card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`;
   };
 
@@ -89,26 +89,28 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
   return (
     <section
       id="services"
-      className="relative border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 py-20 sm:py-28 lg:py-32"
+      className="section-space relative border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Heading */}
-        <div className="mb-12 flex flex-col gap-4 border-b border-[var(--border-subtle)] pb-8 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-12 flex flex-col gap-4 pb-8 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-en mb-2 text-xs font-medium text-[var(--accent-primary)]" dir="ltr">
-              03 · Services
+            <p className="font-en mb-3 text-xs font-medium uppercase tracking-widest text-[var(--accent-primary)]" dir="ltr">
+              Services
             </p>
-            <h2 className="reveal-mask text-3xl font-bold text-[var(--text-primary)] sm:text-4xl lg:text-[2.75rem]">
+            <h2 className="scroll-heading text-3xl font-extrabold text-[var(--text-primary)] sm:text-4xl lg:text-[2.75rem]">
               ماذا أقدم؟
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+          <p className="max-w-md text-sm leading-[1.85] text-[var(--text-secondary)] sm:text-base">
             أربع خدمات برمجية متكاملة تغطي فكرتك من التصميم والتخطيط حتى التطبيق والتسليم. اختر أي خدمة لبدء طلب مشروعك مباشرة.
           </p>
         </div>
 
+        <div className="scroll-rule mb-12 h-px w-full bg-[var(--border-subtle)]" aria-hidden="true" />
+
         {/* 4 Service Cards with 3D tilt hover & animated border */}
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="scroll-stagger-group grid gap-6 md:grid-cols-2">
           {SERVICES.map((service) => {
             const Icon = SERVICE_ICONS[service.visualKey];
             return (
@@ -118,7 +120,7 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                 onClick={() => onSelectService(service.projectTypeValue)}
                 onMouseMove={handleCardMove}
                 onMouseLeave={handleCardLeave}
-                className="reveal-card spotlight-card animated-border group flex w-full flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-7 text-right transition-[transform,border-color] duration-200 will-change-transform sm:p-8"
+                className="scroll-stagger-item spotlight-card animated-border group flex w-full flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-7 text-right transition-[transform,border-color] duration-200 will-change-transform sm:p-8"
               >
                 <div className="w-full">
                   <div className="mb-6 flex items-center justify-between">

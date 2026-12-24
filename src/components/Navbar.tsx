@@ -40,12 +40,18 @@ export default function Navbar({ activeSection, onOpenBooking }: NavbarProps) {
           : 'border-b border-transparent bg-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-5 sm:px-8 lg:h-[72px]">
-        {/* Zone 1: Single-line Brand Wordmark */}
+      <div
+        className={`mx-auto flex max-w-6xl items-center justify-between gap-8 px-5 transition-[height] duration-300 sm:px-8 ${
+          scrolled ? 'h-14 lg:h-16' : 'h-16 lg:h-[72px]'
+        }`}
+      >
+        {/* Zone 1: Single-line Brand Wordmark with subtle scroll shrink */}
         <a
           href="#home"
           onClick={() => setMenuOpen(false)}
-          className="shrink-0 whitespace-nowrap text-lg font-bold tracking-tight text-[var(--text-primary)] transition-colors hover:text-[var(--accent-primary)]"
+          className={`shrink-0 origin-right whitespace-nowrap text-lg font-bold tracking-tight text-[var(--text-primary)] transition-all duration-300 hover:text-[var(--accent-primary)] ${
+            scrolled ? 'scale-[0.94]' : 'scale-100'
+          }`}
         >
           {SITE_CONFIG.owner.nameAr}
         </a>
@@ -69,10 +75,10 @@ export default function Navbar({ activeSection, onOpenBooking }: NavbarProps) {
               >
                 {item.label}
                 <span
-                  className={`absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[var(--accent-primary)] transition-transform duration-200 ${
+                  className={`absolute inset-x-0 -bottom-0.5 h-[2px] origin-right rounded-full bg-[var(--accent-primary)] transition-all duration-300 ease-out ${
                     isActive
-                      ? 'scale-x-100'
-                      : 'origin-right scale-x-0 group-hover:scale-x-100'
+                      ? 'scale-x-100 opacity-100'
+                      : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-60'
                   }`}
                 />
               </a>
@@ -108,11 +114,11 @@ export default function Navbar({ activeSection, onOpenBooking }: NavbarProps) {
 
       {/* Mobile Slide-Down Drawer */}
       <div
-        className={`overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-primary)] transition-[max-height,opacity] duration-300 lg:hidden ${
-          menuOpen ? 'max-h-[480px] opacity-100' : 'pointer-events-none max-h-0 border-transparent opacity-0'
+        className={`overflow-y-auto border-b border-[var(--border-subtle)] bg-[var(--bg-primary)] transition-[max-height,opacity] duration-300 lg:hidden ${
+          menuOpen ? 'max-h-[80vh] opacity-100' : 'pointer-events-none max-h-0 overflow-hidden border-transparent opacity-0'
         }`}
       >
-        <nav aria-label="قائمة الجوال" className="mx-auto flex max-w-7xl flex-col px-5 pb-6 pt-3 sm:px-8">
+        <nav aria-label="قائمة الجوال" className="mx-auto flex max-w-6xl flex-col px-5 pb-6 pt-3 sm:px-8">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (

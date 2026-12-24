@@ -6,8 +6,9 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'الرئيسية', href: '#home' },
-  { id: 'about', label: 'من أنا', href: '#about' },
+  { id: 'projects', label: 'المشاريع', href: '#projects' },
   { id: 'services', label: 'الخدمات', href: '#services' },
+  { id: 'about', label: 'من أنا', href: '#about' },
   { id: 'skills', label: 'المهارات', href: '#skills' },
   { id: 'process', label: 'طريقة العمل', href: '#process' },
   { id: 'contact', label: 'تواصل معي', href: '#contact' },

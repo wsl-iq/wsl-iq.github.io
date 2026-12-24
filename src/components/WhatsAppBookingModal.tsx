@@ -125,7 +125,7 @@ export default function WhatsAppBookingModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--modal-backdrop)] p-4 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--modal-backdrop)] p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="booking-modal-title"
@@ -133,7 +133,7 @@ export default function WhatsAppBookingModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-6 sm:p-8">
+      <div className="relative max-h-[95vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5 sm:max-h-[92vh] sm:p-8">
         {/* Header */}
         <div className="mb-6 flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
           <div>
@@ -175,7 +175,7 @@ export default function WhatsAppBookingModal({
                 setClientName(e.target.value);
                 if (errors.clientName) setErrors((prev) => ({ ...prev, clientName: undefined }));
               }}
-              placeholder="مثال: أسمك الكامل"
+              placeholder="مثال: أسمك الكامل "
               className={`min-h-[46px] w-full rounded-xl border bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--input-placeholder)] transition-colors focus:border-[var(--accent-primary)] focus:outline-none ${
                 errors.clientName ? 'border-[var(--error-border)]' : 'border-[var(--border-subtle)]'
               }`}

@@ -34,26 +34,28 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative border-b border-[var(--border-subtle)] bg-[var(--bg-primary)] py-20 sm:py-28 lg:py-32"
+      className="section-space relative border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* Heading */}
-        <div className="mb-12 flex flex-col gap-4 border-b border-[var(--border-subtle)] pb-8 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-12 flex flex-col gap-4 pb-8 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-en mb-2 text-xs font-medium text-[var(--accent-primary)]" dir="ltr">
-              04 · Skills & Technologies
+            <p className="font-en mb-3 text-xs font-medium uppercase tracking-widest text-[var(--accent-primary)]" dir="ltr">
+              Skills & Technologies
             </p>
-            <h2 className="reveal-mask text-3xl font-bold text-[var(--text-primary)] sm:text-4xl lg:text-[2.75rem]">
+            <h2 className="scroll-heading text-3xl font-extrabold text-[var(--text-primary)] sm:text-4xl lg:text-[2.75rem]">
               المهارات والتقنيات
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+          <p className="max-w-md text-sm leading-[1.85] text-[var(--text-secondary)] sm:text-base">
             اللغات البرمجية الأساسية التي أعمل بها في تطوير الحلول العملية، بدون مبالغة أو نسب افتراضية.
           </p>
         </div>
 
+        <div className="scroll-rule mb-12 h-px w-full bg-[var(--border-subtle)]" aria-hidden="true" />
+
         {/* Interactive Split: Language Cards + Terminal Code Inspector */}
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
+        <div className="scroll-stagger-group grid gap-6 lg:grid-cols-12 lg:items-stretch">
           <div className="flex flex-col gap-4 lg:col-span-5">
             {SKILL_LANGUAGES.map((lang) => {
               const isSelected = lang.id === selectedId;
@@ -63,7 +65,7 @@ export default function SkillsSection() {
                   type="button"
                   onClick={() => handleSelectLanguage(lang.id)}
                   aria-pressed={isSelected}
-                  className={`reveal-card group flex w-full flex-col rounded-2xl border p-6 text-right transition-colors duration-200 ${
+                  className={`scroll-stagger-item moment-press group flex w-full flex-col rounded-2xl border p-6 text-right transition-colors duration-200 ${
                     isSelected
                       ? 'border-[var(--accent-primary)] bg-[var(--bg-secondary)]'
                       : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)]/65 hover:border-[var(--border-hover)] hover:bg-[var(--bg-secondary)]'
@@ -113,7 +115,7 @@ export default function SkillsSection() {
           </div>
 
           {/* Interactive Terminal-Inspired Code Inspector (always crisp dark code canvas for syntax contrast) */}
-          <div className="reveal-card flex flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-code)] lg:col-span-7">
+          <div className="scroll-stagger-item flex flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-code)] lg:col-span-7">
             <div
               className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[var(--bg-terminal-bar)] px-5 py-3.5"
               dir="ltr"
@@ -163,11 +165,12 @@ export default function SkillsSection() {
             <div className="flex-1 overflow-x-auto bg-[var(--bg-code)] p-5 sm:p-6" dir="ltr">
               <pre
                 key={activeLang.id}
-                className="font-code text-[0.8125rem] leading-[1.85] text-[#F2F1EB] sm:text-sm"
+                className="font-code text-sm leading-[1.85] text-[#F2F1EB]"
               >
                 <code>
-                  {activeLang.code.split('\n').map((line, i) => {
+                  {activeLang.code.split('\n').map((line, i, arr) => {
                     const tokens = tokenizeCodeLine(line, activeLang.id);
+                    const isLastLine = i === arr.length - 1;
                     return (
                       <span key={i} className="flex">
                         <span className="mr-5 inline-block w-5 shrink-0 select-none text-right tabular-nums text-[var(--code-line-num)]">
@@ -185,6 +188,9 @@ export default function SkillsSection() {
                                   {token.text}
                                 </span>
                               ))}
+                          {isLastLine && (
+                            <span className="terminal-cursor ml-1.5" aria-hidden="true" />
+                          )}
                         </span>
                       </span>
                     );

@@ -8,9 +8,9 @@ interface FooterProps {
 
 export default function Footer({ onOpenBooking }: FooterProps) {
   return (
-    <footer className="bg-[var(--bg-primary)] pb-24 pt-14 sm:pb-16 sm:pt-16">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-10 border-b border-[var(--border-subtle)] pb-10 md:grid-cols-12">
+    <footer className="bg-[var(--bg-primary)] pb-20 pt-14 sm:pb-16 sm:pt-16">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid gap-10 pb-10 md:grid-cols-12">
           {/* Identity — kept minimal without repeating the Arabic tagline */}
           <div className="md:col-span-5">
             <p className="font-en text-xl font-bold text-[var(--text-primary)]" dir="ltr">
@@ -89,6 +89,12 @@ export default function Footer({ onOpenBooking }: FooterProps) {
             </div>
           </div>
         </div>
+
+        {/* Soft Gradient Divider */}
+        <div
+          aria-hidden="true"
+          className="h-px w-full bg-gradient-to-l from-transparent via-[var(--border-hover)] to-transparent"
+        />
 
         {/* Bottom Copyright */}
         <div className="flex flex-col items-center justify-between gap-3 pt-7 text-xs text-[var(--text-secondary)] sm:flex-row">

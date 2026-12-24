@@ -15,7 +15,7 @@ export const SITE_CONFIG = {
     roleAr: 'مطور برمجيات مستقل',
     roleEn: 'Independent Software Developer',
     brandEn: 'Mohammed Al-Baqer | Software Developer',
-    englishStatement: '',
+    // englishStatement: 'Mohammed Al-Baqer is an independent software developer focused on desktop applications, web applications, developer tools, GUI, CLI and UX/UI.',
     taglineEn: 'Building software with purpose and precision.',
   },
 
@@ -32,7 +32,7 @@ export const SITE_CONFIG = {
     instagram: 'https://www.instagram.com/g6xs0r/',
   },
 
-  copyright: 'Copyright © 2027, Mohammed Al-Baqer. All rights reserved.',
+  copyright: 'Copyright © 2025-2027, Mohammed Al-Baqer. All rights reserved.',
 } as const;
 
 export function isWhatsAppNumberConfigured(): boolean {
@@ -45,5 +45,6 @@ export function buildWhatsAppUrl(message: string): string {
   if (cleanNumber.length >= 7) {
     return `https://wa.me/${cleanNumber}?text=${encoded}`;
   }
+
   return `https://wa.me/?text=${encoded}`;
 }

@@ -4,8 +4,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from './components/Navbar';
 import ScrollProgress from './components/ScrollProgress';
 import HeroSection from './components/HeroSection';
-import AboutSection from './components/AboutSection';
+import ProjectsSection from './components/ProjectsSection';
 import ServicesSection from './components/ServicesSection';
+import AboutSection from './components/AboutSection';
 import SkillsSection from './components/SkillsSection';
 import ProcessSection from './components/ProcessSection';
 import ContactSection from './components/ContactSection';
@@ -40,7 +41,6 @@ export default function App() {
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
       (el): el is HTMLElement => el !== null,
     );
-
     if (sections.length === 0) return;
 
     const observer = new IntersectionObserver(
@@ -62,7 +62,7 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  // GSAP + ScrollTrigger Motion Choreography
+  // Rich, GPU-composited GSAP Scroll-Triggered Animation System
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -71,40 +71,69 @@ export default function App() {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      // Hero Mask Reveal
+      // 1. Hero Entrance Mask Reveal
       gsap.from('.hero-mask', {
         yPercent: 108,
-        duration: 0.9,
-        stagger: 0.12,
+        duration: 0.85,
+        stagger: 0.11,
         ease: 'power3.out',
         clearProps: 'transform',
       });
 
       gsap.from('.hero-stagger', {
-        y: 22,
+        y: 20,
         opacity: 0,
-        duration: 0.72,
-        stagger: 0.08,
-        delay: 0.18,
+        duration: 0.68,
+        stagger: 0.07,
+        delay: 0.16,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
       });
 
       gsap.from('.hero-visual', {
-        scale: 0.95,
+        scale: 0.94,
+        rotation: 2.5,
         opacity: 0,
-        duration: 1.05,
-        delay: 0.15,
+        duration: 0.95,
+        delay: 0.12,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
       });
 
-      // Section Heading Reveals
-      gsap.utils.toArray<HTMLElement>('.reveal-mask').forEach((heading) => {
+      // 2. Hero Scroll-Scrubbed Parallax Depth
+      const heroSection = document.getElementById('home');
+      if (heroSection) {
+        gsap.to('.hero-parallax-text', {
+          y: 44,
+          opacity: 0.55,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroSection,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.5,
+          },
+        });
+
+        gsap.to('.hero-parallax-visual', {
+          y: -36,
+          scale: 0.94,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroSection,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        });
+      }
+
+      // 3. Directional Section Heading Reveals
+      gsap.utils.toArray<HTMLElement>('.scroll-heading').forEach((heading) => {
         gsap.from(heading, {
-          y: 26,
+          y: 28,
           opacity: 0,
-          duration: 0.75,
+          duration: 0.72,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
@@ -115,24 +144,71 @@ export default function App() {
         });
       });
 
-      // Card Batch Reveals
-      ScrollTrigger.batch('.reveal-card', {
-        start: 'top 88%',
-        once: true,
-        onEnter: (elements) => {
-          gsap.from(elements, {
-            y: 28,
-            opacity: 0,
-            duration: 0.72,
-            stagger: 0.08,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-          });
-        },
+      // 4. Scroll-Linked Hairline Divider Expand (RTL right-to-left)
+      gsap.utils.toArray<HTMLElement>('.scroll-rule').forEach((rule) => {
+        gsap.from(rule, {
+          scaleX: 0,
+          duration: 0.9,
+          ease: 'power3.inOut',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: rule,
+            start: 'top 90%',
+            once: true,
+          },
+        });
       });
+
+      // 5. Staggered Scroll-Triggered Card Groups
+      gsap.utils.toArray<HTMLElement>('.scroll-stagger-group').forEach((group) => {
+        const items = group.querySelectorAll<HTMLElement>('.scroll-stagger-item');
+        if (items.length === 0) return;
+
+        gsap.from(items, {
+          y: 30,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: group,
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      });
+
+      // 6. Scroll-Scrubbed Process Timeline Rail
+      const processRail = document.querySelector<HTMLElement>('.process-scrub-rail');
+      const processSection = document.getElementById('process');
+      if (processRail && processSection) {
+        gsap.fromTo(
+          processRail,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: processSection,
+              start: 'top 65%',
+              end: 'bottom 70%',
+              scrub: 0.5,
+            },
+          },
+        );
+      }
     }, root);
 
+    let active = true;
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (active) ScrollTrigger.refresh();
+      });
+    }
+
     return () => {
+      active = false;
       ctx.revert();
     };
   }, []);
@@ -151,8 +227,9 @@ export default function App() {
 
       <main>
         <HeroSection onOpenBooking={() => openBooking()} />
-        <AboutSection />
+        <ProjectsSection />
         <ServicesSection onSelectService={(type) => openBooking(type)} />
+        <AboutSection />
         <SkillsSection />
         <ProcessSection />
         <ContactSection onOpenBooking={() => openBooking()} />

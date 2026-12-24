@@ -179,6 +179,7 @@ export default function HeroScene3D() {
   const handlesRef = useRef<LiveSceneHandles | null>(null);
   const initialPaletteRef = useRef<ScenePalette>(scenePalette);
   const [fallbackActive, setFallbackActive] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
 
   // Sync live material colors whenever the active theme changes (without destroying WebGL!)
   useEffect(() => {
@@ -469,6 +470,7 @@ export default function HeroScene3D() {
     ticks.instanceMatrix.needsUpdate = true;
     if (ticks.instanceColor) ticks.instanceColor.needsUpdate = true;
     ticks.computeBoundingSphere();
+    ticks.visible = !isNarrow;
     outerRingGroup.add(ticks);
 
     const hexShape = createHexagonShape(0.46);
@@ -564,6 +566,7 @@ export default function HeroScene3D() {
     }
     if (particles.instanceColor) particles.instanceColor.needsUpdate = true;
     particles.frustumCulled = false;
+    particles.visible = !isNarrow;
     scene.add(particles);
 
     const shadowTex = trackTex(createContactShadowTexture());
@@ -719,6 +722,7 @@ export default function HeroScene3D() {
 
     updateScene(0.016);
     renderer.render(scene, camera);
+    setSceneReady(true);
 
     handlesRef.current = {
       graphiteMetalMat,
@@ -783,13 +787,28 @@ export default function HeroScene3D() {
   }, []);
 
   return (
-    <div className="relative h-[320px] w-full sm:h-[380px] lg:h-[520px] xl:h-[560px]">
+    <div className="relative h-[360px] w-full sm:h-[420px] lg:h-[520px] xl:h-[560px]">
+      {!fallbackActive && !sceneReady && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 flex items-center justify-center"
+        >
+          <div className="relative flex h-44 w-44 items-center justify-center sm:h-56 sm:w-56">
+            <div className="absolute inset-0 animate-pulse rounded-full border border-[var(--border-subtle)]" />
+            <div className="absolute inset-6 animate-pulse rounded-full border border-dashed border-[var(--accent-primary)]/40" />
+            <div className="h-7 w-7 animate-spin rounded-full border-2 border-[var(--border-subtle)] border-t-[var(--accent-primary)]" />
+          </div>
+        </div>
+      )}
+
       {fallbackActive ? (
         <ArchitecturalFallback />
       ) : (
         <div
           ref={containerRef}
-          className="h-full w-full"
+          className={`h-full w-full transition-opacity duration-500 ${
+            sceneReady ? 'opacity-100' : 'opacity-0'
+          }`}
           aria-label="مجسم ثلاثي الأبعاد يمثل هندسة البرمجيات وتطوير الأنظمة"
         />
       )}
