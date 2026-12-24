@@ -22,7 +22,7 @@ export const SITE_CONFIG = {
 
   /**
    * Put your international WhatsApp number here (digits only, no "+" sign).
-   * Example: "9647713831031"
+   * Example: "964XXXXXXXXXX"
    */
   whatsappNumber: '9647713831031',
 
@@ -30,6 +30,7 @@ export const SITE_CONFIG = {
     github: 'https://github.com/wsl-iq',
     website: 'https://wsl-iq.github.io/',
     telegram: 'https://t.me/wsl_iq',
+    instagram: 'https://www.instagram.com/g6xs0r/',
   },
 
   copyright: 'Copyright © 2027, Mohammed Al-Baqer. All rights reserved.',

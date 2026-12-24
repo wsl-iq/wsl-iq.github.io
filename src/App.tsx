@@ -11,6 +11,7 @@ import ProcessSection from './components/ProcessSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import ThemeSwitcher from './components/ThemeSwitcher';
 import WhatsAppBookingModal from './components/WhatsAppBookingModal';
 import { NAV_ITEMS, type ProjectTypeOption } from './data/portfolio';
 
@@ -137,10 +138,10 @@ export default function App() {
   }, []);
 
   return (
-    <div ref={rootRef} className="min-h-screen bg-[#111311] text-[#F2F1EB]">
+    <div ref={rootRef} className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <a
         href="#home"
-        className="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#B8D96B] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#111311]"
+        className="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[var(--accent-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[var(--accent-contrast)]"
       >
         الانتقال إلى المحتوى الرئيسي
       </a>
@@ -158,6 +159,7 @@ export default function App() {
       </main>
 
       <Footer onOpenBooking={() => openBooking()} />
+      <ThemeSwitcher />
       <FloatingWhatsApp onClick={() => openBooking()} />
 
       <WhatsAppBookingModal

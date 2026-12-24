@@ -30,15 +30,15 @@ export default function HeroSection({ onOpenBooking }: HeroSectionProps) {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen flex-col justify-between overflow-hidden border-b border-[#30352E] pt-20 lg:pt-24"
+      className="relative flex min-h-screen flex-col justify-between overflow-hidden border-b border-[var(--border-subtle)] pt-20 lg:pt-24"
     >
       {/* Subtle Architectural Grid Backdrop */}
       <div
-        className="arch-grid pointer-events-none absolute inset-0 opacity-60"
+        className="arch-grid pointer-events-none absolute inset-0 opacity-70"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#111311] to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[var(--bg-primary)] to-transparent"
         aria-hidden="true"
       />
 
@@ -47,27 +47,25 @@ export default function HeroSection({ onOpenBooking }: HeroSectionProps) {
         {/* Right Column in RTL: Typography & Actions */}
         <div className="flex flex-col items-start text-right lg:col-span-6 xl:col-span-7">
           {/* Quiet unboxed kicker */}
-          <p className="hero-stagger mb-5 flex items-center gap-2 text-xs font-medium text-[#C7C8BE] sm:text-sm">
-            <span className="font-en tracking-wide text-[#B8D96B]">Portfolio 2027</span>
-            <span aria-hidden="true" className="text-[#30352E]">·</span>
-            <span>تطوير برمجيات مستقل</span>
+          <p className="hero-stagger mb-5 flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)] sm:text-sm">
+            <span className="font-en tracking-wide text-[var(--accent-primary)]">Portfolio 2027</span>
           </p>
 
           {/* Main Arabic Heading with Mask Reveal */}
-          <h1 className="w-full text-[clamp(2.35rem,5.2vw,4.35rem)] font-extrabold leading-[1.18] tracking-tight text-[#F2F1EB]">
+          <h1 className="w-full text-[clamp(2.35rem,5.2vw,4.35rem)] font-extrabold leading-[1.18] tracking-tight text-[var(--text-primary)]">
             <span className="mask-line">
               <span className="hero-mask block">مرحباً، أنا</span>
             </span>
             <span className="mask-line">
-              <span className="hero-mask block text-[#B8D96B]">محمد الباقر</span>
+              <span className="hero-mask block text-[var(--accent-primary)]">محمد الباقر</span>
             </span>
           </h1>
 
-          {/* Animated Professional Title */}
+          {/* Animated Professional Title — Primary Identity Statement */}
           <div className="hero-stagger mt-5 flex min-h-[2.25rem] items-center gap-3">
-            <span className="h-[1.5px] w-7 shrink-0 bg-[#B8D96B]" aria-hidden="true" />
+            <span className="h-[1.5px] w-7 shrink-0 bg-[var(--accent-primary)]" aria-hidden="true" />
             <p
-              className={`text-lg font-semibold text-[#F2F1EB] transition-all duration-300 sm:text-xl ${
+              className={`text-lg font-semibold text-[var(--text-primary)] transition-all duration-300 sm:text-xl ${
                 roleVisible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
               }`}
               aria-live="polite"
@@ -77,7 +75,7 @@ export default function HeroSection({ onOpenBooking }: HeroSectionProps) {
           </div>
 
           {/* Primary Arabic Introduction */}
-          <p className="hero-stagger mt-6 max-w-2xl text-base leading-[1.9] text-[#C7C8BE] sm:text-[1.0625rem]">
+          <p className="hero-stagger mt-6 max-w-2xl text-base leading-[1.9] text-[var(--accent-secondary)] sm:text-[1.0625rem]">
             أعمل على تصميم وتطوير الحلول البرمجية، من تطبيقات الويب وبرامج سطح المكتب إلى تطبيقات الهواتف المحمولة، مع الاهتمام بالتفاصيل وتجربة المستخدم.
           </p>
 
@@ -85,7 +83,7 @@ export default function HeroSection({ onOpenBooking }: HeroSectionProps) {
           <p
             dir="ltr"
             lang="en"
-            className="hero-stagger font-en mt-5 max-w-xl border-t border-[#30352E] pt-4 text-left text-xs leading-relaxed text-[#92958C] sm:text-[0.8125rem]"
+            className="hero-stagger font-en mt-5 max-w-xl border-t border-[var(--border-subtle)] pt-4 text-left text-xs leading-relaxed text-[var(--text-secondary)] sm:text-[0.8125rem]"
           >
             {SITE_CONFIG.owner.englishStatement}
           </p>
@@ -94,7 +92,7 @@ export default function HeroSection({ onOpenBooking }: HeroSectionProps) {
           <div className="hero-stagger mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
             <a
               href="#services"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#B8D96B] px-6 py-3 text-sm font-bold text-[#111311] transition-colors hover:bg-[#c8e484]"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[var(--accent-primary)] px-6 py-3 text-sm font-bold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-primary-hover)]"
             >
               <span>اكتشف أعمالي</span>
               <ArrowUpLeft className="h-4 w-4" strokeWidth={2} />
@@ -103,7 +101,7 @@ export default function HeroSection({ onOpenBooking }: HeroSectionProps) {
             <button
               type="button"
               onClick={onOpenBooking}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[#30352E] bg-[#191D19] px-6 py-3 text-sm font-semibold text-[#F2F1EB] transition-colors hover:border-[#B8D96B] hover:text-[#B8D96B]"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-6 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
             >
               <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
               <span>احجز مشروعك</span>
@@ -122,23 +120,23 @@ export default function HeroSection({ onOpenBooking }: HeroSectionProps) {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 pb-4 sm:px-8">
           <a
             href="#about"
-            className="group inline-flex items-center gap-2 text-xs font-medium text-[#92958C] transition-colors hover:text-[#B8D96B]"
+            className="group inline-flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-primary)]"
           >
             <ArrowDown
-              className="animate-scroll-nudge h-4 w-4 text-[#B8D96B]"
+              className="animate-scroll-nudge h-4 w-4 text-[var(--accent-primary)]"
               strokeWidth={1.75}
             />
             <span>تصفح المزيد</span>
           </a>
 
-          <span className="font-en hidden text-xs text-[#92958C] sm:inline" dir="ltr">
+          <span className="font-en hidden text-xs text-[var(--text-secondary)] sm:inline" dir="ltr">
             Desktop · Web · Mobile · UX/UI
           </span>
         </div>
 
         {/* Subtle Editorial Discipline Ribbon */}
         <div
-          className="overflow-hidden border-t border-[#30352E] bg-[#191D19]/70 py-3"
+          className="overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-3"
           aria-hidden="true"
         >
           <div className="animate-marquee-rtl flex items-center gap-8">
@@ -146,10 +144,10 @@ export default function HeroSection({ onOpenBooking }: HeroSectionProps) {
               (item, idx) => (
                 <span
                   key={`${item}-${idx}`}
-                  className="font-en flex shrink-0 items-center gap-8 whitespace-nowrap text-xs font-medium tracking-wide text-[#92958C]"
+                  className="font-en flex shrink-0 items-center gap-8 whitespace-nowrap text-xs font-medium tracking-wide text-[var(--text-secondary)]"
                 >
                   <span>{item}</span>
-                  <span className="h-1 w-1 rounded-full bg-[#B8D96B]/60" />
+                  <span className="h-1 w-1 rounded-full bg-[var(--accent-primary)] opacity-70" />
                 </span>
               ),
             )}

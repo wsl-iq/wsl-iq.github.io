@@ -36,7 +36,7 @@ export default function Navbar({ activeSection, onOpenBooking }: NavbarProps) {
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
         scrolled || menuOpen
-          ? 'border-b border-[#30352E] bg-[#111311]/95'
+          ? 'border-b border-[var(--border-subtle)] bg-[var(--header-bg)]'
           : 'border-b border-transparent bg-transparent'
       }`}
     >
@@ -45,7 +45,7 @@ export default function Navbar({ activeSection, onOpenBooking }: NavbarProps) {
         <a
           href="#home"
           onClick={() => setMenuOpen(false)}
-          className="shrink-0 whitespace-nowrap text-lg font-bold tracking-tight text-[#F2F1EB] transition-colors hover:text-[#B8D96B]"
+          className="shrink-0 whitespace-nowrap text-lg font-bold tracking-tight text-[var(--text-primary)] transition-colors hover:text-[var(--accent-primary)]"
         >
           {SITE_CONFIG.owner.nameAr}
         </a>
@@ -63,13 +63,13 @@ export default function Navbar({ activeSection, onOpenBooking }: NavbarProps) {
                 href={item.href}
                 className={`group relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors ${
                   isActive
-                    ? 'text-[#B8D96B]'
-                    : 'text-[#C7C8BE] hover:text-[#F2F1EB]'
+                    ? 'text-[var(--accent-primary)]'
+                    : 'text-[var(--accent-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {item.label}
                 <span
-                  className={`absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#B8D96B] transition-transform duration-200 ${
+                  className={`absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[var(--accent-primary)] transition-transform duration-200 ${
                     isActive
                       ? 'scale-x-100'
                       : 'origin-right scale-x-0 group-hover:scale-x-100'
@@ -88,7 +88,7 @@ export default function Navbar({ activeSection, onOpenBooking }: NavbarProps) {
               setMenuOpen(false);
               onOpenBooking();
             }}
-            className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-[#B8D96B] px-4 py-2 text-sm font-semibold text-[#111311] transition-colors hover:bg-[#c8e484] sm:inline-flex"
+            className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-primary-hover)] sm:inline-flex"
           >
             <span>احجز مشروعك</span>
             <ArrowUpLeft className="h-4 w-4" strokeWidth={2} />
@@ -99,7 +99,7 @@ export default function Navbar({ activeSection, onOpenBooking }: NavbarProps) {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
             aria-expanded={menuOpen}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#30352E] bg-[#191D19] text-[#F2F1EB] transition-colors hover:border-[#B8D96B] lg:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] lg:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" strokeWidth={1.75} /> : <Menu className="h-5 w-5" strokeWidth={1.75} />}
           </button>
@@ -108,7 +108,7 @@ export default function Navbar({ activeSection, onOpenBooking }: NavbarProps) {
 
       {/* Mobile Slide-Down Drawer */}
       <div
-        className={`overflow-hidden border-b border-[#30352E] bg-[#111311] transition-[max-height,opacity] duration-300 lg:hidden ${
+        className={`overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-primary)] transition-[max-height,opacity] duration-300 lg:hidden ${
           menuOpen ? 'max-h-[480px] opacity-100' : 'pointer-events-none max-h-0 border-transparent opacity-0'
         }`}
       >
@@ -120,12 +120,12 @@ export default function Navbar({ activeSection, onOpenBooking }: NavbarProps) {
                 key={item.id}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className={`flex min-h-[46px] items-center justify-between border-b border-[#30352E]/60 text-base font-medium transition-colors ${
-                  isActive ? 'text-[#B8D96B]' : 'text-[#F2F1EB] hover:text-[#B8D96B]'
+                className={`flex min-h-[46px] items-center justify-between border-b border-[var(--border-subtle)] text-base font-medium transition-colors ${
+                  isActive ? 'text-[var(--accent-primary)]' : 'text-[var(--text-primary)] hover:text-[var(--accent-primary)]'
                 }`}
               >
                 <span>{item.label}</span>
-                <ArrowUpLeft className="h-4 w-4 text-[#92958C]" strokeWidth={1.75} />
+                <ArrowUpLeft className="h-4 w-4 text-[var(--text-secondary)]" strokeWidth={1.75} />
               </a>
             );
           })}
@@ -135,7 +135,7 @@ export default function Navbar({ activeSection, onOpenBooking }: NavbarProps) {
               setMenuOpen(false);
               onOpenBooking();
             }}
-            className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#B8D96B] px-5 py-3 text-sm font-bold text-[#111311] transition-colors hover:bg-[#c8e484]"
+            className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-3 text-sm font-bold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-primary-hover)]"
           >
             <span>احجز مشروعك عبر WhatsApp</span>
             <ArrowUpLeft className="h-4 w-4" strokeWidth={2} />

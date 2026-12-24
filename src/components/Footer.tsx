@@ -1,4 +1,4 @@
-import { Github, Globe, Send, MessageCircle } from 'lucide-react';
+import { Github, Globe, Send, Instagram, MessageCircle } from 'lucide-react';
 import { NAV_ITEMS } from '../data/portfolio';
 import { SITE_CONFIG } from '../config/site';
 
@@ -8,34 +8,28 @@ interface FooterProps {
 
 export default function Footer({ onOpenBooking }: FooterProps) {
   return (
-    <footer className="bg-[#111311] py-14 sm:py-16">
+    <footer className="bg-[var(--bg-primary)] pb-24 pt-14 sm:pb-16 sm:pt-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-10 border-b border-[#30352E] pb-10 md:grid-cols-12">
-          {/* Identity */}
+        <div className="grid gap-10 border-b border-[var(--border-subtle)] pb-10 md:grid-cols-12">
+          {/* Identity — kept minimal without repeating the Arabic tagline */}
           <div className="md:col-span-5">
-            <p className="font-en text-xl font-bold text-[#F2F1EB]" dir="ltr">
+            <p className="font-en text-xl font-bold text-[var(--text-primary)]" dir="ltr">
               {SITE_CONFIG.owner.nameEn}
             </p>
-            <p className="mt-1 text-sm font-medium text-[#B8D96B]">
-              {SITE_CONFIG.owner.roleAr} ·{' '}
-              <span className="font-en" dir="ltr">
-                {SITE_CONFIG.owner.roleEn}
-              </span>
-            </p>
-            <p className="font-en mt-4 max-w-sm text-sm text-[#92958C]" dir="ltr">
+            <p className="font-en mt-2 max-w-sm text-sm text-[var(--text-secondary)]" dir="ltr">
               {SITE_CONFIG.owner.taglineEn}
             </p>
           </div>
 
           {/* Site Navigation */}
           <div className="md:col-span-4">
-            <p className="mb-4 text-xs font-semibold text-[#C7C8BE]">أقسام الموقع</p>
+            <p className="mb-4 text-xs font-semibold text-[var(--accent-secondary)]">أقسام الموقع</p>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
               {NAV_ITEMS.map((item) => (
                 <li key={item.id}>
                   <a
                     href={item.href}
-                    className="text-[#92958C] transition-colors hover:text-[#B8D96B]"
+                    className="text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-primary)]"
                   >
                     {item.label}
                   </a>
@@ -46,12 +40,12 @@ export default function Footer({ onOpenBooking }: FooterProps) {
 
           {/* External Links */}
           <div className="md:col-span-3">
-            <p className="mb-4 text-xs font-semibold text-[#C7C8BE]">تواصل وروابط</p>
+            <p className="mb-4 text-xs font-semibold text-[var(--accent-secondary)]">تواصل وروابط</p>
             <div className="flex flex-col gap-2.5 text-sm">
               <button
                 type="button"
                 onClick={onOpenBooking}
-                className="inline-flex w-fit items-center gap-2 text-[#92958C] transition-colors hover:text-[#B8D96B]"
+                className="inline-flex w-fit items-center gap-2 text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-primary)]"
               >
                 <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
                 <span>WhatsApp</span>
@@ -60,7 +54,7 @@ export default function Footer({ onOpenBooking }: FooterProps) {
                 href={SITE_CONFIG.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-fit items-center gap-2 text-[#92958C] transition-colors hover:text-[#B8D96B]"
+                className="inline-flex w-fit items-center gap-2 text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-primary)]"
               >
                 <Github className="h-4 w-4" strokeWidth={1.75} />
                 <span className="font-en" dir="ltr">GitHub</span>
@@ -69,7 +63,7 @@ export default function Footer({ onOpenBooking }: FooterProps) {
                 href={SITE_CONFIG.social.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-fit items-center gap-2 text-[#92958C] transition-colors hover:text-[#B8D96B]"
+                className="inline-flex w-fit items-center gap-2 text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-primary)]"
               >
                 <Globe className="h-4 w-4" strokeWidth={1.75} />
                 <span className="font-en" dir="ltr">Personal Website</span>
@@ -78,21 +72,30 @@ export default function Footer({ onOpenBooking }: FooterProps) {
                 href={SITE_CONFIG.social.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-fit items-center gap-2 text-[#92958C] transition-colors hover:text-[#B8D96B]"
+                className="inline-flex w-fit items-center gap-2 text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-primary)]"
               >
                 <Send className="h-4 w-4" strokeWidth={1.75} />
                 <span className="font-en" dir="ltr">Telegram</span>
+              </a>
+              <a
+                href={SITE_CONFIG.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-fit items-center gap-2 text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-primary)]"
+              >
+                <Instagram className="h-4 w-4" strokeWidth={1.75} />
+                <span className="font-en" dir="ltr">Instagram</span>
               </a>
             </div>
           </div>
         </div>
 
         {/* Bottom Copyright */}
-        <div className="flex flex-col items-center justify-between gap-3 pt-7 text-xs text-[#92958C] sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-3 pt-7 text-xs text-[var(--text-secondary)] sm:flex-row">
           <p className="font-en text-center sm:text-left" dir="ltr">
             {SITE_CONFIG.copyright}
           </p>
-          <p>{SITE_CONFIG.owner.nameAr} — تطوير برمجيات مستقل</p>
+          <p className="font-en" dir="ltr">wsl-iq</p>
         </div>
       </div>
     </footer>

@@ -63,7 +63,7 @@ export default function WhatsAppBookingModal({
 
   const formattedMessage = useMemo(() => {
     const lines = [
-      'مرحباً محمد الباقر،',
+      'مرحباً،',
       'أرغب في مناقشة وحجز مشروع برمجي جديد:',
       '',
       `الاسم: ${clientName.trim() || '—'}`,
@@ -104,7 +104,6 @@ export default function WhatsAppBookingModal({
     const url = buildWhatsAppUrl(formattedMessage);
     setSubmittedNotice(true);
 
-    // Anchor click avoids window.open popup blocking inside sandboxed iframes
     const link = document.createElement('a');
     link.href = url;
     link.target = '_blank';
@@ -126,7 +125,7 @@ export default function WhatsAppBookingModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0D0B]/85 p-4 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--modal-backdrop)] p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="booking-modal-title"
@@ -134,20 +133,20 @@ export default function WhatsAppBookingModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#30352E] bg-[#191D19] p-6 sm:p-8">
+      <div className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-6 sm:p-8">
         {/* Header */}
-        <div className="mb-6 flex items-start justify-between gap-4 border-b border-[#30352E] pb-5">
+        <div className="mb-6 flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
           <div>
-            <p className="font-en text-xs font-medium text-[#B8D96B]" dir="ltr">
+            <p className="font-en text-xs font-medium text-[var(--accent-primary)]" dir="ltr">
               WhatsApp Project Booking
             </p>
             <h2
               id="booking-modal-title"
-              className="mt-1 text-2xl font-bold text-[#F2F1EB]"
+              className="mt-1 text-2xl font-bold text-[var(--text-primary)]"
             >
               احجز مشروعك
             </h2>
-            <p className="mt-1 text-sm text-[#92958C]">
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">
               املأ تفاصيل المشروع وسأجهّز لك رسالة WhatsApp منظمة ومباشرة.
             </p>
           </div>
@@ -155,7 +154,7 @@ export default function WhatsAppBookingModal({
             type="button"
             onClick={onClose}
             aria-label="إغلاق نافذة الحجز"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#30352E] bg-[#111311] text-[#C7C8BE] transition-colors hover:border-[#B8D96B] hover:text-[#F2F1EB]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--accent-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
           >
             <X className="h-5 w-5" strokeWidth={1.75} />
           </button>
@@ -163,10 +162,9 @@ export default function WhatsAppBookingModal({
 
         {/* Form */}
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
-          {/* Client Name */}
           <div>
-            <label htmlFor="client-name" className="mb-2 block text-sm font-medium text-[#F2F1EB]">
-              الاسم الكامل <span className="text-[#B8D96B]">*</span>
+            <label htmlFor="client-name" className="mb-2 block text-sm font-medium text-[var(--text-primary)]">
+              الاسم الكامل <span className="text-[var(--accent-primary)]">*</span>
             </label>
             <input
               ref={nameInputRef}
@@ -177,24 +175,23 @@ export default function WhatsAppBookingModal({
                 setClientName(e.target.value);
                 if (errors.clientName) setErrors((prev) => ({ ...prev, clientName: undefined }));
               }}
-              placeholder="مثال: علي حسين"
-              className={`min-h-[46px] w-full rounded-xl border bg-[#111311] px-4 py-2.5 text-sm text-[#F2F1EB] placeholder-[#686C64] transition-colors focus:border-[#B8D96B] focus:outline-none ${
-                errors.clientName ? 'border-[#d48b6b]' : 'border-[#30352E]'
+              placeholder="مثال: أسمك الكامل"
+              className={`min-h-[46px] w-full rounded-xl border bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--input-placeholder)] transition-colors focus:border-[var(--accent-primary)] focus:outline-none ${
+                errors.clientName ? 'border-[var(--error-border)]' : 'border-[var(--border-subtle)]'
               }`}
               required
             />
             {errors.clientName && (
-              <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#e3a386]">
+              <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[var(--error-text)]">
                 <AlertCircle className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                 <span>{errors.clientName}</span>
               </p>
             )}
           </div>
 
-          {/* Project Type */}
           <div>
-            <label htmlFor="project-type" className="mb-2 block text-sm font-medium text-[#F2F1EB]">
-              نوع المشروع <span className="text-[#B8D96B]">*</span>
+            <label htmlFor="project-type" className="mb-2 block text-sm font-medium text-[var(--text-primary)]">
+              نوع المشروع <span className="text-[var(--accent-primary)]">*</span>
             </label>
             <ProjectTypeSelect
               id="project-type"
@@ -203,10 +200,9 @@ export default function WhatsAppBookingModal({
             />
           </div>
 
-          {/* Project Description */}
           <div>
-            <label htmlFor="project-desc" className="mb-2 block text-sm font-medium text-[#F2F1EB]">
-              وصف المشروع <span className="text-[#B8D96B]">*</span>
+            <label htmlFor="project-desc" className="mb-2 block text-sm font-medium text-[var(--text-primary)]">
+              وصف المشروع <span className="text-[var(--accent-primary)]">*</span>
             </label>
             <textarea
               id="project-desc"
@@ -217,24 +213,23 @@ export default function WhatsAppBookingModal({
                 if (errors.description) setErrors((prev) => ({ ...prev, description: undefined }));
               }}
               placeholder="اشرح بإيجاز فكرة المشروع، الهدف منه، وأبرز الميزات المطلوبة..."
-              className={`w-full rounded-xl border bg-[#111311] px-4 py-3 text-sm leading-relaxed text-[#F2F1EB] placeholder-[#686C64] transition-colors focus:border-[#B8D96B] focus:outline-none ${
-                errors.description ? 'border-[#d48b6b]' : 'border-[#30352E]'
+              className={`w-full rounded-xl border bg-[var(--bg-primary)] px-4 py-3 text-sm leading-relaxed text-[var(--text-primary)] placeholder-[var(--input-placeholder)] transition-colors focus:border-[var(--accent-primary)] focus:outline-none ${
+                errors.description ? 'border-[var(--error-border)]' : 'border-[var(--border-subtle)]'
               }`}
               required
             />
             {errors.description && (
-              <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#e3a386]">
+              <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[var(--error-text)]">
                 <AlertCircle className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                 <span>{errors.description}</span>
               </p>
             )}
           </div>
 
-          {/* Optional Fields Row */}
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="project-budget" className="mb-2 block text-sm font-medium text-[#F2F1EB]">
-                الميزانية التقديرية <span className="text-xs font-normal text-[#92958C]">(اختياري)</span>
+              <label htmlFor="project-budget" className="mb-2 block text-sm font-medium text-[var(--text-primary)]">
+                الميزانية التقديرية <span className="text-xs font-normal text-[var(--text-secondary)]">(اختياري)</span>
               </label>
               <input
                 id="project-budget"
@@ -242,32 +237,32 @@ export default function WhatsAppBookingModal({
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
                 placeholder="مثال: 500$ أو قابل للاتفاق"
-                className="min-h-[46px] w-full rounded-xl border border-[#30352E] bg-[#111311] px-4 py-2.5 text-sm text-[#F2F1EB] placeholder-[#686C64] transition-colors focus:border-[#B8D96B] focus:outline-none"
+                className="min-h-[46px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--input-placeholder)] transition-colors focus:border-[var(--accent-primary)] focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="delivery-date" className="mb-2 block text-sm font-medium text-[#F2F1EB]">
-                موعد التسليم المتوقع <span className="text-xs font-normal text-[#92958C]">(اختياري)</span>
+              <label htmlFor="delivery-date" className="mb-2 block text-sm font-medium text-[var(--text-primary)]">
+                موعد التسليم المتوقع <span className="text-xs font-normal text-[var(--text-secondary)]">(اختياري)</span>
               </label>
               <input
                 id="delivery-date"
                 type="date"
                 value={deliveryDate}
                 onChange={(e) => setDeliveryDate(e.target.value)}
-                className="min-h-[46px] w-full rounded-xl border border-[#30352E] bg-[#111311] px-4 py-2.5 text-sm text-[#F2F1EB] transition-colors [color-scheme:dark] focus:border-[#B8D96B] focus:outline-none"
+                className="min-h-[46px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-[var(--text-primary)] transition-colors focus:border-[var(--accent-primary)] focus:outline-none"
               />
             </div>
           </div>
 
           {/* Live Formatted Message Preview */}
-          <div className="rounded-xl border border-[#30352E] bg-[#111311] p-4">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-4">
             <div className="mb-2 flex items-center justify-between gap-3">
-              <span className="text-xs font-medium text-[#92958C]">معاينة رسالة WhatsApp</span>
+              <span className="text-xs font-medium text-[var(--text-secondary)]">معاينة رسالة WhatsApp</span>
               <button
                 type="button"
                 onClick={handleCopyMessage}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#B8D96B] transition-opacity hover:opacity-80"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-primary)] transition-opacity hover:opacity-80"
               >
                 {copied ? (
                   <>
@@ -282,18 +277,17 @@ export default function WhatsAppBookingModal({
                 )}
               </button>
             </div>
-            <pre className="whitespace-pre-wrap break-words font-sans text-xs leading-[1.85] text-[#C7C8BE]">
+            <pre className="whitespace-pre-wrap break-words font-sans text-xs leading-[1.85] text-[var(--accent-secondary)]">
               {formattedMessage}
             </pre>
           </div>
 
-          {/* Config notice when WhatsApp number is not yet entered in site.ts */}
           {!numberConfigured && (
-            <div className="flex items-start gap-2.5 rounded-xl border border-[#30352E] bg-[#141714] p-3.5 text-xs leading-relaxed text-[#C7C8BE]">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#B8D96B]" strokeWidth={1.75} />
+            <div className="flex items-start gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 text-xs leading-relaxed text-[var(--accent-secondary)]">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]" strokeWidth={1.75} />
               <p>
                 سيُفتح تطبيق WhatsApp مع الرسالة جاهزة لاختيار جهة الاتصال أو الإرسال. لإضافة رقمك الدولي مباشرة، ضعه داخل{' '}
-                <code className="font-code text-[#B8D96B]" dir="ltr">
+                <code className="font-code text-[var(--accent-primary)]" dir="ltr">
                   src/config/site.ts
                 </code>
                 .
@@ -302,24 +296,23 @@ export default function WhatsAppBookingModal({
           )}
 
           {submittedNotice && (
-            <div className="flex items-center gap-2 rounded-xl border border-[#B8D96B]/50 bg-[#B8D96B]/10 p-3.5 text-xs font-medium text-[#B8D96B]">
+            <div className="flex items-center gap-2 rounded-xl border border-[var(--accent-primary)] bg-[var(--accent-soft)] p-3.5 text-xs font-medium text-[var(--accent-primary)]">
               <ExternalLink className="h-4 w-4 shrink-0" strokeWidth={1.75} />
               <span>تم تجهيز رسالتك وفتح رابط WhatsApp. يمكنك أيضاً نسخ الرسالة بالأعلى عند الحاجة.</span>
             </div>
           )}
 
-          {/* Actions */}
           <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[48px] rounded-xl border border-[#30352E] bg-[#111311] px-5 py-2.5 text-sm font-medium text-[#C7C8BE] transition-colors hover:border-[#464E43] hover:text-[#F2F1EB]"
+              className="min-h-[48px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-5 py-2.5 text-sm font-medium text-[var(--accent-secondary)] transition-colors hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
             >
               إلغاء
             </button>
             <button
               type="submit"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#B8D96B] px-6 py-2.5 text-sm font-bold text-[#111311] transition-colors hover:bg-[#c8e484]"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-6 py-2.5 text-sm font-bold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-primary-hover)]"
             >
               <MessageCircle className="h-4 w-4" strokeWidth={2} />
               <span>إرسال عبر WhatsApp</span>

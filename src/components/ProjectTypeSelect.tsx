@@ -98,7 +98,6 @@ export default function ProjectTypeSelect({ id, value, onChange }: ProjectTypeSe
 
   return (
     <div ref={containerRef} className="relative w-full" dir="ltr">
-      {/* Custom Trigger Button */}
       <button
         ref={buttonRef}
         id={id}
@@ -109,35 +108,34 @@ export default function ProjectTypeSelect({ id, value, onChange }: ProjectTypeSe
         aria-controls={`${id}-listbox`}
         onClick={() => setOpen((prev) => !prev)}
         onKeyDown={handleKeyDown}
-        className={`flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl border bg-[#111311] px-4 py-2.5 text-left transition-colors duration-200 focus:outline-none ${
+        className={`flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl border bg-[var(--bg-primary)] px-4 py-2.5 text-left transition-colors duration-200 focus:outline-none ${
           open
-            ? 'border-[#B8D96B] bg-[#141714]'
-            : 'border-[#30352E] hover:border-[#464E43] focus:border-[#B8D96B]'
+            ? 'border-[var(--accent-primary)] bg-[var(--bg-elevated)]'
+            : 'border-[var(--border-subtle)] hover:border-[var(--border-hover)] focus:border-[var(--accent-primary)]'
         }`}
       >
         <span className="flex min-w-0 items-center gap-3">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#30352E] bg-[#191D19] text-[#B8D96B]">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--accent-primary)]">
             <SelectedIcon className="h-4 w-4" strokeWidth={1.75} />
           </span>
-          <span className="font-en truncate text-sm font-medium text-[#F2F1EB]">
+          <span className="font-en truncate text-sm font-medium text-[var(--text-primary)]">
             {selectedOption.labelEn}
           </span>
         </span>
 
         <ChevronDown
-          className={`h-4 w-4 shrink-0 text-[#92958C] transition-transform duration-200 ${
-            open ? 'rotate-180 text-[#B8D96B]' : ''
+          className={`h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-transform duration-200 ${
+            open ? 'rotate-180 text-[var(--accent-primary)]' : ''
           }`}
           strokeWidth={1.75}
         />
       </button>
 
-      {/* Custom Dropdown Panel */}
       <div
         id={`${id}-listbox`}
         role="listbox"
         aria-labelledby={id}
-        className={`absolute inset-x-0 top-[calc(100%+8px)] z-20 origin-top overflow-hidden rounded-xl border border-[#30352E] bg-[#141714] p-1.5 shadow-2xl shadow-black/50 transition-all duration-200 ${
+        className={`absolute inset-x-0 top-[calc(100%+8px)] z-20 origin-top overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-1.5 shadow-2xl shadow-black/35 transition-all duration-200 ${
           open
             ? 'translate-y-0 scale-100 opacity-100'
             : 'pointer-events-none -translate-y-1.5 scale-[0.98] opacity-0'
@@ -158,18 +156,18 @@ export default function ProjectTypeSelect({ id, value, onChange }: ProjectTypeSe
                   onClick={() => handleSelect(option.value)}
                   className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left transition-colors duration-150 ${
                     isSelected
-                      ? 'bg-[#B8D96B]/12 text-[#B8D96B]'
+                      ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)]'
                       : isHighlighted
-                        ? 'bg-[#1F241F] text-[#F2F1EB]'
-                        : 'text-[#C7C8BE] hover:bg-[#1F241F] hover:text-[#F2F1EB]'
+                        ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)]'
+                        : 'text-[var(--accent-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <span className="flex min-w-0 items-center gap-3">
                     <span
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md border transition-colors ${
                         isSelected
-                          ? 'border-[#B8D96B]/50 bg-[#111311] text-[#B8D96B]'
-                          : 'border-[#30352E] bg-[#111311] text-[#92958C]'
+                          ? 'border-[var(--accent-primary)] bg-[var(--bg-primary)] text-[var(--accent-primary)]'
+                          : 'border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-secondary)]'
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -180,7 +178,7 @@ export default function ProjectTypeSelect({ id, value, onChange }: ProjectTypeSe
                   </span>
 
                   {isSelected && (
-                    <Check className="h-4 w-4 shrink-0 text-[#B8D96B]" strokeWidth={2.2} />
+                    <Check className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" strokeWidth={2.2} />
                   )}
                 </button>
               </li>

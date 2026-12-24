@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { useTheme, type ScenePalette } from '../context/ThemeContext';
 
 function detectSoftwareGl(): boolean {
   try {
@@ -26,47 +27,41 @@ function hasWebGLSupport(): boolean {
   }
 }
 
-function createModuleTexture(accentHex: string, label: string): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 256;
+function drawModuleCanvas(canvas: HTMLCanvasElement, palette: ScenePalette, label: string) {
   const ctx = canvas.getContext('2d');
-  if (ctx) {
-    ctx.fillStyle = '#191D19';
-    ctx.fillRect(0, 0, 256, 256);
+  if (!ctx) return;
+  ctx.fillStyle = palette.plateBg;
+  ctx.fillRect(0, 0, 256, 256);
 
-    ctx.strokeStyle = 'rgba(199, 200, 190, 0.14)';
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= 256; i += 32) {
-      ctx.beginPath();
-      ctx.moveTo(i, 0);
-      ctx.lineTo(i, 256);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(0, i);
-      ctx.lineTo(256, i);
-      ctx.stroke();
-    }
-
-    ctx.strokeStyle = accentHex;
-    ctx.lineWidth = 2;
-    ctx.strokeRect(24, 24, 208, 208);
-
-    // Subtle geometric code bars
-    ctx.fillStyle = accentHex;
-    ctx.fillRect(48, 86, 68, 6);
-    ctx.fillStyle = 'rgba(242, 241, 235, 0.48)';
-    ctx.fillRect(48, 108, 140, 5);
-    ctx.fillRect(48, 126, 108, 5);
-    ctx.fillRect(64, 144, 96, 5);
-
-    ctx.fillStyle = '#F2F1EB';
-    ctx.font = '600 22px Inter, sans-serif';
-    ctx.fillText(label, 48, 194);
+  ctx.strokeStyle = palette.plateGrid;
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 256; i += 32) {
+    ctx.beginPath();
+    ctx.moveTo(i, 0);
+    ctx.lineTo(i, 256);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, i);
+    ctx.lineTo(256, i);
+    ctx.stroke();
   }
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
+
+  ctx.strokeStyle = palette.plateAccent;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(24, 24, 208, 208);
+
+  ctx.fillStyle = palette.plateAccent;
+  ctx.fillRect(48, 86, 68, 6);
+  ctx.fillStyle = palette.plateText;
+  ctx.globalAlpha = 0.55;
+  ctx.fillRect(48, 108, 140, 5);
+  ctx.fillRect(48, 126, 108, 5);
+  ctx.fillRect(64, 144, 96, 5);
+  ctx.globalAlpha = 1;
+
+  ctx.fillStyle = palette.plateText;
+  ctx.font = '600 22px Inter, sans-serif';
+  ctx.fillText(label, 48, 194);
 }
 
 function createContactShadowTexture(): THREE.CanvasTexture {
@@ -113,15 +108,15 @@ function ArchitecturalFallback() {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <circle cx="210" cy="210" r="168" stroke="#30352E" strokeWidth="1" />
+        <circle cx="210" cy="210" r="168" stroke="var(--border-subtle)" strokeWidth="1" />
         <ellipse
           cx="210"
           cy="210"
           rx="168"
           ry="64"
           transform="rotate(-24 210 210)"
-          stroke="#B8D96B"
-          strokeOpacity="0.65"
+          stroke="var(--accent-primary)"
+          strokeOpacity="0.7"
           strokeWidth="1.25"
         />
         <ellipse
@@ -130,47 +125,112 @@ function ArchitecturalFallback() {
           rx="140"
           ry="52"
           transform="rotate(38 210 210)"
-          stroke="#C7C8BE"
+          stroke="var(--accent-secondary)"
           strokeOpacity="0.35"
           strokeWidth="1"
         />
         <polygon
           points="210,112 295,161 295,259 210,308 125,259 125,161"
-          fill="#191D19"
-          stroke="#30352E"
+          fill="var(--bg-secondary)"
+          stroke="var(--border-subtle)"
           strokeWidth="1.5"
         />
         <polygon
           points="210,138 272,174 272,246 210,282 148,246 148,174"
-          fill="#111311"
-          stroke="#B8D96B"
-          strokeOpacity="0.8"
+          fill="var(--bg-primary)"
+          stroke="var(--accent-primary)"
+          strokeOpacity="0.85"
           strokeWidth="1.25"
         />
-        <line x1="210" y1="138" x2="210" y2="282" stroke="#30352E" strokeWidth="1" />
-        <line x1="148" y1="174" x2="272" y2="246" stroke="#30352E" strokeWidth="1" />
-        <line x1="272" y1="174" x2="148" y2="246" stroke="#30352E" strokeWidth="1" />
-        <circle cx="210" cy="210" r="14" fill="#B8D96B" fillOpacity="0.9" />
-        <circle cx="352" cy="148" r="4" fill="#B8D96B" />
-        <circle cx="82" cy="272" r="3" fill="#C7C8BE" />
-        <circle cx="290" cy="86" r="3" fill="#C7C8BE" fillOpacity="0.7" />
+        <line x1="210" y1="138" x2="210" y2="282" stroke="var(--border-subtle)" strokeWidth="1" />
+        <line x1="148" y1="174" x2="272" y2="246" stroke="var(--border-subtle)" strokeWidth="1" />
+        <line x1="272" y1="174" x2="148" y2="246" stroke="var(--border-subtle)" strokeWidth="1" />
+        <circle cx="210" cy="210" r="14" fill="var(--accent-primary)" fillOpacity="0.9" />
+        <circle cx="352" cy="148" r="4" fill="var(--accent-primary)" />
+        <circle cx="82" cy="272" r="3" fill="var(--accent-secondary)" />
+        <circle cx="290" cy="86" r="3" fill="var(--accent-secondary)" fillOpacity="0.7" />
       </svg>
     </div>
   );
 }
 
-// Reusable math helpers outside render loop (zero GC)
 const _dummy = new THREE.Object3D();
 const _tempColor = new THREE.Color();
 
+interface LiveSceneHandles {
+  graphiteMetalMat: THREE.MeshStandardMaterial;
+  warmSteelMat: THREE.MeshStandardMaterial;
+  accentMat: THREE.MeshStandardMaterial;
+  matteDarkMat: THREE.MeshStandardMaterial;
+  crystalCoreMat: THREE.MeshPhysicalMaterial;
+  wireAccentMat: THREE.LineBasicMaterial;
+  wireSecondaryMat: THREE.LineBasicMaterial;
+  shadowPlaneMat: THREE.MeshBasicMaterial;
+  rimLight: THREE.DirectionalLight;
+  ticks: THREE.InstancedMesh;
+  particles: THREE.InstancedMesh;
+  plateCanvases: { canvas: HTMLCanvasElement; tex: THREE.CanvasTexture; label: string }[];
+  renderNow: () => void;
+}
+
 export default function HeroScene3D() {
+  const { scenePalette } = useTheme();
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const handlesRef = useRef<LiveSceneHandles | null>(null);
+  const initialPaletteRef = useRef<ScenePalette>(scenePalette);
   const [fallbackActive, setFallbackActive] = useState(false);
+
+  // Sync live material colors whenever the active theme changes (without destroying WebGL!)
+  useEffect(() => {
+    const h = handlesRef.current;
+    if (!h) return;
+
+    h.graphiteMetalMat.color.setHex(scenePalette.graphite);
+    h.warmSteelMat.color.setHex(scenePalette.warmSteel);
+    h.accentMat.color.setHex(scenePalette.accent);
+    h.accentMat.emissive.setHex(scenePalette.accentEmissive);
+    h.matteDarkMat.color.setHex(scenePalette.matteDark);
+    h.crystalCoreMat.color.setHex(scenePalette.crystal);
+    h.wireAccentMat.color.setHex(scenePalette.wireAccent);
+    h.wireSecondaryMat.color.setHex(scenePalette.wireSecondary);
+    h.shadowPlaneMat.opacity = scenePalette.shadowOpacity;
+    h.rimLight.color.setHex(scenePalette.accent);
+
+    // Update instanced tick colors
+    for (let i = 0; i < 36; i++) {
+      _tempColor.setHex(i % 3 === 0 ? scenePalette.accent : scenePalette.warmSteel);
+      h.ticks.setColorAt(i, _tempColor);
+    }
+    if (h.ticks.instanceColor) h.ticks.instanceColor.needsUpdate = true;
+
+    // Update instanced particle colors
+    const count = h.particles.count;
+    for (let i = 0; i < count; i++) {
+      _tempColor.setHex(
+        i % 4 === 0
+          ? scenePalette.accent
+          : i % 3 === 0
+            ? scenePalette.warmSteel
+            : scenePalette.graphite,
+      );
+      h.particles.setColorAt(i, _tempColor);
+    }
+    if (h.particles.instanceColor) h.particles.instanceColor.needsUpdate = true;
+
+    // Redraw hexagonal module textures
+    h.plateCanvases.forEach(({ canvas, tex, label }) => {
+      drawModuleCanvas(canvas, scenePalette, label);
+      tex.needsUpdate = true;
+    });
+
+    h.renderNow();
+  }, [scenePalette]);
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
+    const palette = initialPaletteRef.current;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!hasWebGLSupport()) {
       setFallbackActive(true);
@@ -212,7 +272,6 @@ export default function HeroScene3D() {
 
     const scene = new THREE.Scene();
 
-    // Environment map for metallic PBR realism
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     const envTarget = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
     scene.environment = envTarget.texture;
@@ -221,7 +280,6 @@ export default function HeroScene3D() {
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
     camera.position.set(0, 0.25, isNarrow ? 9.4 : 8.2);
 
-    // Warm/Cool Studio 3-Point Lighting Rig
     const hemiLight = new THREE.HemisphereLight(0xd2d6cc, 0x161916, 0.95);
     scene.add(hemiLight);
 
@@ -237,7 +295,7 @@ export default function HeroScene3D() {
     keyLight.shadow.normalBias = 0.02;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xb8d96b, 1.85);
+    const rimLight = new THREE.DirectionalLight(palette.accent, 1.85);
     rimLight.position.set(-5.5, 2.2, -4.5);
     scene.add(rimLight);
 
@@ -245,7 +303,6 @@ export default function HeroScene3D() {
     fillLight.position.set(-4, -3.5, 4);
     scene.add(fillLight);
 
-    // Track disposable resources
     const geometries: THREE.BufferGeometry[] = [];
     const materials: THREE.Material[] = [];
     const textures: THREE.Texture[] = [];
@@ -263,10 +320,9 @@ export default function HeroScene3D() {
       return t;
     };
 
-    // PBR Materials Palette (matching site colors)
     const graphiteMetalMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: 0x262b25,
+        color: palette.graphite,
         metalness: 0.85,
         roughness: 0.34,
       }),
@@ -274,25 +330,25 @@ export default function HeroScene3D() {
 
     const warmSteelMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: 0xc7c8be,
+        color: palette.warmSteel,
         metalness: 0.9,
         roughness: 0.22,
       }),
     );
 
-    const limeAccentMat = trackMat(
+    const accentMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: 0xb8d96b,
+        color: palette.accent,
         metalness: 0.55,
         roughness: 0.28,
-        emissive: 0x3f5416,
-        emissiveIntensity: 0.45,
+        emissive: palette.accentEmissive,
+        emissiveIntensity: 0.42,
       }),
     );
 
     const matteDarkMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: 0x161916,
+        color: palette.matteDark,
         metalness: 0.2,
         roughness: 0.72,
       }),
@@ -300,7 +356,7 @@ export default function HeroScene3D() {
 
     const crystalCoreMat = trackMat(
       new THREE.MeshPhysicalMaterial({
-        color: 0x2c3429,
+        color: palette.crystal,
         metalness: 0.15,
         roughness: 0.14,
         clearcoat: 1.0,
@@ -313,32 +369,30 @@ export default function HeroScene3D() {
       }),
     );
 
-    const wireLimeMat = trackMat(
+    const wireAccentMat = trackMat(
       new THREE.LineBasicMaterial({
-        color: 0xb8d96b,
+        color: palette.wireAccent,
         transparent: true,
         opacity: 0.65,
       }),
     );
 
-    const wireGraphiteMat = trackMat(
+    const wireSecondaryMat = trackMat(
       new THREE.LineBasicMaterial({
-        color: 0xc7c8be,
+        color: palette.wireSecondary,
         transparent: true,
-        opacity: 0.24,
+        opacity: 0.28,
       }),
     );
 
-    // Master Group
     const heroGroup = new THREE.Group();
     scene.add(heroGroup);
 
-    // 1. Central Nucleus Group (multi-part architectural core)
     const coreGroup = new THREE.Group();
     heroGroup.add(coreGroup);
 
     const innerOctaGeo = trackGeo(new THREE.OctahedronGeometry(0.62, 0));
-    const innerOcta = new THREE.Mesh(innerOctaGeo, limeAccentMat);
+    const innerOcta = new THREE.Mesh(innerOctaGeo, accentMat);
     innerOcta.castShadow = true;
     coreGroup.add(innerOcta);
 
@@ -348,15 +402,14 @@ export default function HeroScene3D() {
     coreGroup.add(midIco);
 
     const midWireGeo = trackGeo(new THREE.EdgesGeometry(midIcoGeo));
-    const midWire = new THREE.LineSegments(midWireGeo, wireLimeMat);
+    const midWire = new THREE.LineSegments(midWireGeo, wireAccentMat);
     midWire.scale.setScalar(1.04);
     coreGroup.add(midWire);
 
     const outerCageGeo = trackGeo(new THREE.EdgesGeometry(new THREE.DodecahedronGeometry(1.48, 0)));
-    const outerCage = new THREE.LineSegments(outerCageGeo, wireGraphiteMat);
+    const outerCage = new THREE.LineSegments(outerCageGeo, wireSecondaryMat);
     coreGroup.add(outerCage);
 
-    // 2. Inner Machined Gyro Ring + Precision Bracket Lugs
     const innerRingGroup = new THREE.Group();
     innerRingGroup.rotation.set(Math.PI * 0.22, -Math.PI * 0.14, 0);
     heroGroup.add(innerRingGroup);
@@ -375,16 +428,14 @@ export default function HeroScene3D() {
       innerRingGroup.add(lug);
     }
 
-    // 3. Primary Lime Accent Orbital Ring
     const accentRingGroup = new THREE.Group();
     accentRingGroup.rotation.set(-Math.PI * 0.34, Math.PI * 0.18, 0.2);
     heroGroup.add(accentRingGroup);
 
     const accentRingGeo = trackGeo(new THREE.TorusGeometry(2.34, 0.022, 12, 120));
-    const accentRing = new THREE.Mesh(accentRingGeo, limeAccentMat);
+    const accentRing = new THREE.Mesh(accentRingGeo, accentMat);
     accentRingGroup.add(accentRing);
 
-    // Small node spheres riding the lime ring
     const nodeGeo = trackGeo(new THREE.SphereGeometry(0.085, 16, 16));
     for (let i = 0; i < 2; i++) {
       const angle = i * Math.PI + 0.5;
@@ -393,7 +444,6 @@ export default function HeroScene3D() {
       accentRingGroup.add(node);
     }
 
-    // 4. Outer Precision Architectural Ring with Instanced Tick Marks
     const outerRingGroup = new THREE.Group();
     outerRingGroup.rotation.set(Math.PI * 0.42, 0.12, -0.35);
     heroGroup.add(outerRingGroup);
@@ -413,7 +463,7 @@ export default function HeroScene3D() {
       _dummy.scale.set(isMajor ? 1.5 : 0.85, isMajor ? 1.45 : 0.72, 1);
       _dummy.updateMatrix();
       ticks.setMatrixAt(i, _dummy.matrix);
-      _tempColor.set(isMajor ? 0xb8d96b : 0x62675e);
+      _tempColor.setHex(isMajor ? palette.accent : palette.warmSteel);
       ticks.setColorAt(i, _tempColor);
     }
     ticks.instanceMatrix.needsUpdate = true;
@@ -421,7 +471,6 @@ export default function HeroScene3D() {
     ticks.computeBoundingSphere();
     outerRingGroup.add(ticks);
 
-    // 5. Three Beveled Floating Hexagonal Code Plates
     const hexShape = createHexagonShape(0.46);
     const hexPlateGeo = trackGeo(
       new THREE.ExtrudeGeometry(hexShape, {
@@ -441,19 +490,29 @@ export default function HeroScene3D() {
     ];
 
     const plateGroups: THREE.Group[] = [];
+    const plateCanvases: { canvas: HTMLCanvasElement; tex: THREE.CanvasTexture; label: string }[] = [];
+
     plateLabels.forEach((cfg) => {
       const pGroup = new THREE.Group();
       const plate = new THREE.Mesh(hexPlateGeo, matteDarkMat);
       pGroup.add(plate);
 
-      const badgeTex = trackTex(createModuleTexture('#B8D96B', cfg.label));
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 256;
+      drawModuleCanvas(canvas, palette, cfg.label);
+
+      const badgeTex = trackTex(new THREE.CanvasTexture(canvas));
+      badgeTex.colorSpace = THREE.SRGBColorSpace;
       badgeTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      plateCanvases.push({ canvas, tex: badgeTex, label: cfg.label });
+
       const decalGeo = trackGeo(new THREE.PlaneGeometry(0.56, 0.56));
       const decalMat = trackMat(
         new THREE.MeshBasicMaterial({
           map: badgeTex,
           transparent: true,
-          opacity: 0.92,
+          opacity: 0.94,
           polygonOffset: true,
           polygonOffsetFactor: -1,
           polygonOffsetUnits: -1,
@@ -469,7 +528,7 @@ export default function HeroScene3D() {
       pGroup.add(backDecal);
 
       const rimEdgesGeo = trackGeo(new THREE.EdgesGeometry(hexPlateGeo));
-      const rimEdges = new THREE.LineSegments(rimEdgesGeo, wireLimeMat);
+      const rimEdges = new THREE.LineSegments(rimEdgesGeo, wireAccentMat);
       pGroup.add(rimEdges);
 
       pGroup.userData = { baseAngle: cfg.angle, radius: cfg.radius, baseY: cfg.y };
@@ -477,7 +536,6 @@ export default function HeroScene3D() {
       plateGroups.push(pGroup);
     });
 
-    // 6. Floating Geometric Micro-Nodes (InstancedMesh)
     const particleCount = isNarrow ? 28 : 44;
     const particleGeo = trackGeo(new THREE.OctahedronGeometry(0.045, 0));
     const particleMat = trackMat(
@@ -499,21 +557,22 @@ export default function HeroScene3D() {
       const scale = 0.65 + ((seed * 4.3) % 0.85);
       particleMeta.push({ radius, theta, y, speed, scale });
 
-      _tempColor.set(i % 4 === 0 ? 0xb8d96b : i % 3 === 0 ? 0xc7c8be : 0x4b5248);
+      _tempColor.setHex(
+        i % 4 === 0 ? palette.accent : i % 3 === 0 ? palette.warmSteel : palette.graphite,
+      );
       particles.setColorAt(i, _tempColor);
     }
     if (particles.instanceColor) particles.instanceColor.needsUpdate = true;
     particles.frustumCulled = false;
     scene.add(particles);
 
-    // 7. Grounded Contact Shadow Plane beneath the sculpture
     const shadowTex = trackTex(createContactShadowTexture());
     const shadowPlaneGeo = trackGeo(new THREE.PlaneGeometry(5.6, 5.6));
     const shadowPlaneMat = trackMat(
       new THREE.MeshBasicMaterial({
         map: shadowTex,
         transparent: true,
-        opacity: 0.5,
+        opacity: palette.shadowOpacity,
         depthWrite: false,
       }),
     );
@@ -526,7 +585,6 @@ export default function HeroScene3D() {
       renderer.compile(scene, camera);
     }
 
-    // Pointer interactivity & scroll parallax
     let targetPtrX = 0;
     let targetPtrY = 0;
     let curPtrX = 0;
@@ -546,7 +604,6 @@ export default function HeroScene3D() {
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     window.addEventListener('scroll', handleScroll, { passive: true });
 
-    // Resize Observer
     const resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0];
       if (!entry) return;
@@ -559,14 +616,12 @@ export default function HeroScene3D() {
     });
     resizeObserver.observe(container);
 
-    // WebGL Context Loss safety
     const onContextLost = (e: Event) => {
       e.preventDefault();
       setFallbackActive(true);
     };
     renderer.domElement.addEventListener('webglcontextlost', onContextLost);
 
-    // Visibility pause when offscreen
     let isVisible = true;
     const visibilityObserver = new IntersectionObserver(
       (entries) => {
@@ -576,7 +631,6 @@ export default function HeroScene3D() {
     );
     visibilityObserver.observe(container);
 
-    // Animation loop
     let frameId = 0;
     let disposed = false;
     let lastTime = performance.now();
@@ -631,7 +685,6 @@ export default function HeroScene3D() {
       accentRingGroup.rotation.y = Math.PI * 0.18 - elapsed * 0.28;
       outerRingGroup.rotation.z = -0.35 + elapsed * 0.07;
 
-      // Orbit hexagonal plates
       for (let i = 0; i < plateGroups.length; i++) {
         const pg = plateGroups[i];
         const { baseAngle, radius, baseY } = pg.userData as {
@@ -648,7 +701,6 @@ export default function HeroScene3D() {
         pg.lookAt(camera.position);
       }
 
-      // Orbit micro-nodes
       for (let i = 0; i < particleMeta.length; i++) {
         const m = particleMeta[i];
         const a = m.theta + elapsed * m.speed;
@@ -665,9 +717,26 @@ export default function HeroScene3D() {
       particles.instanceMatrix.needsUpdate = true;
     }
 
-    // Initial render
     updateScene(0.016);
     renderer.render(scene, camera);
+
+    handlesRef.current = {
+      graphiteMetalMat,
+      warmSteelMat,
+      accentMat,
+      matteDarkMat,
+      crystalCoreMat,
+      wireAccentMat,
+      wireSecondaryMat,
+      shadowPlaneMat,
+      rimLight,
+      ticks,
+      particles,
+      plateCanvases,
+      renderNow: () => {
+        if (!disposed) renderer.render(scene, camera);
+      },
+    };
 
     const tick = () => {
       if (disposed) return;
@@ -680,15 +749,10 @@ export default function HeroScene3D() {
         renderer.render(scene, camera);
       }
 
-      if (prefersReducedMotion) {
-        return; // single frame render only
-      }
+      if (prefersReducedMotion) return;
 
-      if (isSoftwareGl) {
-        afterDraw(tick);
-      } else {
-        frameId = requestAnimationFrame(tick);
-      }
+      if (isSoftwareGl) afterDraw(tick);
+      else frameId = requestAnimationFrame(tick);
     };
 
     if (!prefersReducedMotion) {
@@ -698,6 +762,7 @@ export default function HeroScene3D() {
 
     return () => {
       disposed = true;
+      handlesRef.current = null;
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       window.removeEventListener('pointermove', handlePointerMove);

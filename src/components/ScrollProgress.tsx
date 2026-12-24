@@ -33,7 +33,7 @@ export default function ScrollProgress() {
       aria-hidden="true"
     >
       <div
-        className="h-full origin-right bg-[#B8D96B] transition-transform duration-75"
+        className="h-full origin-right bg-[var(--accent-primary)] transition-transform duration-75"
         style={{ transform: `scaleX(${progress})` }}
       />
     </div>
